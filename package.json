@@ -1,6 +1,6 @@
 {
   "name": "traning-ntg",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "A one-page responsive landing site built with plain HTML and CSS.",
   "license": "MIT",
@@ -17,7 +17,7 @@
     "build": "node build.mjs",
     "start": "node server.mjs",
     "test": "node --test --test-concurrency=1",
-    "lint": "node --check build.mjs && node --check server.mjs && node --check test/server.test.mjs",
+    "lint": "node --check build.mjs && node --check server.mjs && node --check test/server.test.mjs && node --check test/build.test.mjs",
     "preview": "node build.mjs && node server.mjs"
   }
 }

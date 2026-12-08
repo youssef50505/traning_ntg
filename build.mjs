@@ -37,6 +37,12 @@ for (const match of html.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/gi)) {
     problems.push(`index.html refers to ${clean}, which does not exist`);
   }
 }
+// A link to #section is a link to an id, and an id that no element carries is
+// a nav item that goes nowhere, which is the same broken reference as a file.
+const ids = new Set([...html.matchAll(/\bid\s*=\s*["']([^"']+)["']/gi)].map((match) => match[1]));
+for (const match of html.matchAll(/\bhref\s*=\s*["']#([^"']+)["']/gi)) {
+  if (!ids.has(match[1])) problems.push(`index.html links to #${match[1]}, which no element carries`);
+}
 if (problems.length) {
   for (const problem of problems) console.error(`build: ${problem}`);
   console.error('build: the publish gates refused this build');

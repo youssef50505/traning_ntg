@@ -39,7 +39,7 @@ npm test          # 6 checks against the build and the running server
 PORT=8080 npm start
 ```
 
-`npm run build` refuses to publish a page that uses a pictographic character, loads anything from a third party, or points at a file that is not in the tree. It strips HTML comments, stamps the commit into a `build` meta tag and prints the before/after size of every file. It writes `dist/`.
+`npm run build` refuses to publish a page that uses a pictographic character, loads anything from a third party, points at a file that is not in the tree, or links to a `#id` that no element carries. It strips HTML comments, stamps the commit into a `build` meta tag and prints the before/after size of every file. It writes `dist/`.
 
 The server reads two variables, listed by name in `.env.example`:
 
@@ -51,7 +51,7 @@ The server reads two variables, listed by name in `.env.example`:
 Run proof:
 
 ```bash
-curl -fsS http://localhost:8080/healthz        # {"status":"ok","version":"1.1.0",...}
+curl -fsS http://localhost:8080/healthz        # {"status":"ok","version":"1.1.1",...}
 curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/   # 200
 ```
 
@@ -60,14 +60,20 @@ curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/   # 200
 Container (base image pinned by tag):
 
 ```bash
-docker build -t traning_ntg:1.1.0 .
-docker run --rm -p 8080:8080 traning_ntg:1.1.0
+docker build -t traning_ntg:1.1.1 .
+docker run --rm -p 8080:8080 traning_ntg:1.1.1
 curl -fsS http://localhost:8080/healthz
 ```
 
 Any static host also works: publish `dist/`.
 
 ## Changelog
+
+### 1.1.1
+
+- Fixed: three of the four navbar links pointed at `#about`, `#services` and `#contact`, and nothing on the page carries those ids, so About, Services and Contact did nothing when clicked. The navbar now links the three sections the page has: Home, Features and Work.
+- Added: a fourth publish gate. A link to a `#id` that no element carries now refuses the build, the way a missing file already did, so a dead nav item cannot ship again.
+- Tests: 6 to 8. The new one builds a copy of the page with a dead anchor and expects the build to refuse it.
 
 ### 1.1.0
 
