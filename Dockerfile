@@ -6,6 +6,8 @@ FROM node:22.23.5-alpine3.24 AS build
 WORKDIR /app
 COPY package.json build.mjs ./
 COPY index.html style.css ./
+# build.mjs copies assets/ (the images it no longer hotlinks) into dist/
+COPY assets ./assets
 RUN node build.mjs
 
 FROM node:22.23.5-alpine3.24 AS runtime
