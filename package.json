@@ -1,0 +1,23 @@
+{
+  "name": "traning-ntg",
+  "version": "1.1.0",
+  "private": true,
+  "description": "A one-page responsive landing site built with plain HTML and CSS.",
+  "license": "MIT",
+  "author": "Youssef Hassan",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/youssef50505/traning_ntg.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node server.mjs",
+    "test": "node --test --test-concurrency=1",
+    "lint": "node --check build.mjs && node --check server.mjs && node --check test/server.test.mjs",
+    "preview": "node build.mjs && node server.mjs"
+  }
+}
